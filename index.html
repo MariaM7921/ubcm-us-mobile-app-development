@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UBCM Convention App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0E8A7C;
+  --teal-light:#14B8A6;
+  --teal-glow:#0ECFBA;
+  --teal-dim:rgba(14,207,186,.15);
+  --navy:#0B1F3A;
+  --navy-mid:#112844;
+  --navy-soft:#163355;
+  --white:#ffffff;
+  --bg:#F0F2F5;
+  --surface:#ffffff;
+  --surface2:#F8FAFC;
+  --border:rgba(0,0,0,.07);
+  --text:#0B1F3A;
+  --text2:#475569;
+  --text3:#94A3B8;
+  --gold:#C9A84C;
+  --gold-bg:rgba(201,168,76,.12);
+  --green-bg:#E1F5EE;
+  --green-text:#085041;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:#1a2842;overflow:hidden}
+
+/* ---- OUTER SHELL ---- */
+.shell{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:24px;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 20%, rgba(14,207,186,.18) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 85% 75%, rgba(14,138,124,.22) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 50% 50%, rgba(11,31,58,.5) 0%, transparent 70%),
+    linear-gradient(155deg, #0d1e2e 0%, #0f2235 30%, #0b2a2a 60%, #091f2e 100%);
+}
+
+/* ---- PHONE FRAME ---- */
+.phone-frame{
+  width:390px;height:844px;
+  background:var(--navy);
+  border-radius:54px;
+  border:10px solid #09182a;
+  box-shadow:
+    0 0 0 1px #060f1a,
+    0 0 0 2px #1a3050,
+    0 0 0 3px rgba(14,207,186,.06),
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 50px 120px rgba(0,0,0,.75),
+    0 20px 60px rgba(0,0,0,.4),
+    0 0 120px rgba(14,207,186,.12),
+    0 0 60px rgba(14,138,124,.08);
+  position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.side-btn{
+  position:absolute;
+  background:#0a1929;
+  border-radius:3px;
+}
+.side-btn.vol-up{width:4px;height:36px;left:-14px;top:120px}
+.side-btn.vol-dn{width:4px;height:36px;left:-14px;top:168px}
+.side-btn.power{width:4px;height:56px;right:-14px;top:150px}
+.dynamic-island{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:120px;height:34px;
+  background:#000;border-radius:20px;
+  z-index:200;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.di-camera{width:10px;height:10px;background:#1a1a1a;border-radius:50%;border:1.5px solid #2a2a2a}
+.di-sensor{width:8px;height:8px;background:#1a1a1a;border-radius:50%}
+
+/* ---- SCREEN CONTAINER ---- */
+.screen-wrap{
+  position:absolute;inset:0;overflow:hidden;border-radius:44px;
+}
+
+/* ---- STATUS BAR ---- */
+.status-bar{
+  height:54px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 8px;position:relative;z-index:10;flex-shrink:0;
+}
+.status-bar.dark{background:linear-gradient(180deg, #091c30 0%, #0a1e34 100%)}
+.status-bar.light{background:var(--bg)}
+.sb-time{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.sb-time.dark{color:rgba(255,255,255,.85)}
+.sb-time.light{color:var(--text)}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.sb-icon{font-size:16px}
+.sb-icon.dark{color:rgba(255,255,255,.7)}
+.sb-icon.light{color:var(--text)}
+
+/* ---- SCREENS ---- */
+.screen{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .42s ease;
+  overflow:hidden;border-radius:44px;
+}
+.screen.hidden{transform:translateX(100%);pointer-events:none}
+.screen.hidden-left{transform:translateX(-100%);pointer-events:none}
+.screen-body{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.screen-body::-webkit-scrollbar{display:none}
+
+/* ---- BOTTOM NAV ---- */
+.bottom-nav{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:10px 0 28px;flex-shrink:0;
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;padding:4px 0;transition:transform .15s ease;
+}
+.nav-item:active{transform:scale(.9)}
+.nav-icon{font-size:22px;color:var(--text3);line-height:1;transition:color .2s}
+.nav-label{font-size:10px;color:var(--text3);letter-spacing:.02em;transition:color .2s}
+.nav-item.active .nav-icon{color:var(--teal)}
+.nav-item.active .nav-label{color:var(--teal);font-weight:600}
+
+/* ===== SCREEN 1: HOME ===== */
+.s-home .header{
+  background:linear-gradient(170deg, #0a1e36 0%, #0d2842 40%, #0a2c2a 75%, #0b2535 100%);
+  padding:0 24px 24px;
+  position:relative;
+  overflow:hidden;
+}
+.s-home .header::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 0%, rgba(14,207,186,.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(14,138,124,.1) 0%, transparent 60%);
+  pointer-events:none;
+}
+.s-home .h-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.s-home .logo{font-family:'Fraunces',serif;font-size:20px;font-weight:400;color:var(--teal-glow);letter-spacing:.08em}
+.notif-btn{
+  width:38px;height:38px;background:rgba(255,255,255,.08);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  position:relative;cursor:pointer;transition:background .2s;
+}
+.notif-btn:hover{background:rgba(255,255,255,.14)}
+.notif-btn svg{width:20px;height:20px;stroke:rgba(255,255,255,.8);fill:none;stroke-width:1.8}
+.notif-pip{position:absolute;top:8px;right:8px;width:7px;height:7px;background:var(--teal-glow);border-radius:50%;border:1.5px solid var(--navy)}
+.user-av{
+  width:38px;height:38px;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(14,207,186,.5);
+  box-shadow:0 2px 10px rgba(0,0,0,.3);flex-shrink:0;cursor:pointer;
+  transition:transform .2s,border-color .2s;
+}
+.user-av:hover{transform:scale(1.05);border-color:var(--teal-glow)}
+.user-av svg{width:100%;height:100%;display:block}
+.user-av img{width:100%;height:100%;object-fit:cover;display:block}
+.greeting-sub{color:rgba(255,255,255,.5);font-size:13px;margin-bottom:3px}
+.greeting-name{color:#fff;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.live-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;
+  background:rgba(14,207,186,.12);
+  border:1px solid rgba(14,207,186,.25);
+  border-radius:100px;padding:6px 14px;
+}
+.live-dot{width:6px;height:6px;background:var(--teal-glow);border-radius:50%;animation:blink 1.8s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.live-text{color:var(--teal-glow);font-size:11px;letter-spacing:.07em}
+
+.stats-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  background:var(--surface);
+  margin:14px 16px;border-radius:18px;
+  border:1px solid var(--border);
+  overflow:hidden;
+}
+.stat-cell{
+  padding:14px 10px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat-cell:last-child{border-right:none}
+.stat-num{font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.02em;line-height:1}
+.stat-lbl{font-size:10px;color:var(--text3);margin-top:4px;letter-spacing:.04em}
+
+.sec-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:4px 20px 10px;
+}
+.sec-h-title{font-size:14px;font-weight:600;color:var(--text)}
+.sec-h-link{font-size:12px;color:var(--teal);font-weight:500;cursor:pointer}
+
+/* Featured speakers horizontal scroll */
+.featured-spk{
+  display:flex;gap:14px;padding:2px 20px 6px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.featured-spk::-webkit-scrollbar{display:none}
+.fs-item{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;flex-shrink:0;width:58px;
+  transition:transform .2s;
+}
+.fs-item:active{transform:scale(.94)}
+.fs-av{
+  position:relative;width:56px;height:56px;border-radius:50%;
+  overflow:hidden;border:2.5px solid #fff;
+  box-shadow:0 4px 14px rgba(11,31,58,.16);
+}
+.fs-av svg{width:100%;height:100%;display:block}
+.fs-av img{width:100%;height:100%;object-fit:cover;display:block}
+.fs-live{
+  position:absolute;bottom:1px;right:1px;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--teal-glow);border:2.5px solid #fff;
+  animation:blink 1.8s ease infinite;
+}
+.fs-name{
+  font-size:10.5px;color:var(--text2);text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58px;
+}
+
+.now-card{
+  margin:0 16px 16px;
+  background:
+    radial-gradient(ellipse 80% 70% at 90% 10%, rgba(20,184,166,.35) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgba(6,78,59,.6) 0%, transparent 50%),
+    linear-gradient(145deg, #0a5c53 0%, #0d7a6e 35%, #0c8a75 60%, #0a6e6e 100%);
+  border-radius:20px;padding:20px;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow: 0 4px 24px rgba(14,138,124,.25), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.now-card:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(14,138,124,.45), inset 0 1px 0 rgba(255,255,255,.15)}
+.nc-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.07)}
+.nc-ring1{width:180px;height:180px;top:-60px;right:-60px}
+.nc-ring2{width:120px;height:120px;top:-30px;right:-30px}
+.nc-eyebrow{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase;margin-bottom:7px}
+.nc-title{font-size:16px;font-weight:500;color:#fff;line-height:1.38;margin-bottom:14px;letter-spacing:-.01em}
+.nc-meta{display:flex;align-items:center;gap:14px}
+.nc-meta-item{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.72)}
+.nc-meta-item svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.nc-chip{margin-left:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:4px 12px;font-size:11px;color:#fff}
+
+.session-list{padding:0 16px;display:flex;flex-direction:column;gap:9px}
+.s-card{
+  background:var(--surface);border-radius:16px;
+  padding:14px 14px 14px 16px;
+  display:flex;align-items:center;gap:12px;
+  border:1px solid var(--border);cursor:pointer;
+  transition:all .2s ease;
+}
+.s-card:hover{border-color:rgba(14,138,124,.3);box-shadow:0 4px 20px rgba(0,0,0,.06);transform:translateX(2px)}
+.s-marker{width:4px;align-self:stretch;border-radius:3px;flex-shrink:0}
+.s-info{flex:1;min-width:0}
+.s-time{font-size:10px;color:var(--text3);letter-spacing:.05em;margin-bottom:3px}
+.s-title{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.s-room{font-size:11px;color:var(--text3);margin-top:3px}
+.s-badge{flex-shrink:0;font-size:10px;padding:4px 10px;border-radius:100px;font-weight:500;letter-spacing:.03em}
+.badge-pl{background:var(--green-bg);color:var(--green-text)}
+.badge-ws{background:var(--gold-bg);color:#633806}
+.badge-nw{background:#F1F5F9;color:#475569}
+
+/* ===== SCREEN 2: SCHEDULE ===== */
+.s-sched .header{
+  background:linear-gradient(165deg, #0a1e36 0%, #0e2642 45%, #0a2830 80%, #0c2535 100%);
+  padding:0 24px 20px;
+  position:relative;overflow:hidden;
+}
+.s-sched .header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 65% 55% at 85% 5%, rgba(14,207,186,.12) 0%, transparent 55%);
+  pointer-events:none;
+}
+.s-sched .h-title{font-size:20px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.s-sched .h-sub{font-size:13px;color:rgba(255,255,255,.45);margin-top:3px}
+.day-tabs{
+  display:flex;gap:6px;margin-top:16px;
+  overflow-x:auto;scrollbar-width:none;padding-bottom:2px;
+}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{
+  flex-shrink:0;display:flex;flex-direction:column;align-items:center;
+  padding:8px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  transition:all .2s;min-width:62px;
+}
+.day-tab.active{background:rgba(14,207,186,.18);border-color:rgba(14,207,186,.35)}
+.day-tab .dt-day{font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase}
+.day-tab.active .dt-day{color:rgba(14,207,186,.8)}
+.day-tab .dt-num{font-size:20px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.1}
+.day-tab.active .dt-num{color:var(--teal-glow)}
+
+.sched-body{padding:14px 16px;display:flex;flex-direction:column;gap:24px}
+.time-block{}
+.tb-time{font-size:11px;color:var(--text3);letter-spacing:.08em;font-weight:600;margin-bottom:8px;padding-left:4px}
+.sched-card{
+  background:var(--surface);border-radius:18px;
+  padding:16px;border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.sched-card:hover{border-color:rgba(14,138,124,.3);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.sched-card.featured{border-color:rgba(14,207,186,.3);background:linear-gradient(135deg,rgba(14,138,124,.07) 0%,rgba(14,207,186,.04) 50%,#fff 100%);box-shadow:0 2px 16px rgba(14,138,124,.08)}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.sc-tag{font-size:10px;padding:3px 10px;border-radius:100px;font-weight:500}
+.sc-saved{width:28px;height:28px;background:var(--surface2);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sc-saved svg{width:14px;height:14px;stroke:var(--text3);fill:none;stroke-width:2}
+.sc-title-text{font-size:15px;font-weight:500;color:var(--text);line-height:1.35;margin-bottom:10px;letter-spacing:-.01em}
+.sc-meta-row{display:flex;gap:14px}
+.sc-meta{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text3)}
+.sc-meta svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2}
+.sc-speakers{display:flex;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.speaker-avatars{display:flex;margin-right:8px}
+.spk-av{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:600;color:#fff;
+  border:2px solid var(--surface);
+  margin-left:-8px;
+  overflow:hidden;
+}
+.spk-av svg{width:100%;height:100%;display:block}
+.spk-av img{width:100%;height:100%;object-fit:cover;display:block}
+.spk-av:first-child{margin-left:0}
+.sc-spk-text{font-size:11px;color:var(--text3)}
+.sc-spk-text strong{color:var(--text2);font-weight:500}
+
+/* ===== SCREEN 3: SESSION DETAIL ===== */
+.s-detail .d-header{
+  background:linear-gradient(160deg, #091c32 0%, #0c2240 40%, #08282a 75%, #0a1f2e 100%);
+  padding:0 24px 24px;
+  position:relative;overflow:hidden;
+}
+.s-detail .d-header::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 50% at 95% 0%, rgba(14,207,186,.15) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 5% 100%, rgba(14,138,124,.1) 0%, transparent 50%);
+  pointer-events:none;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-bottom:14px;cursor:pointer;
+  color:rgba(255,255,255,.5);font-size:13px;
+  transition:color .2s;
+}
+.back-btn:hover{color:rgba(255,255,255,.8)}
+.back-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.d-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(14,207,186,.15);
+  border:1px solid rgba(14,207,186,.28);
+  border-radius:100px;padding:5px 12px;
+  font-size:10px;color:var(--teal-glow);letter-spacing:.07em;
+  margin-bottom:12px;
+}
+.d-title{font-size:20px;font-weight:500;color:#fff;line-height:1.3;letter-spacing:-.02em;margin-bottom:14px}
+.d-metas{display:flex;flex-direction:column;gap:7px}
+.d-meta{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.6)}
+.d-meta svg{width:15px;height:15px;stroke:rgba(255,255,255,.35);fill:none;stroke-width:2;flex-shrink:0}
+.detail-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.sp-card{
+  background:var(--surface);border-radius:18px;padding:14px 16px;
+  display:flex;align-items:center;gap:13px;border:1px solid var(--border);
+}
+.sp-av{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:17px;font-weight:400;
+  color:#fff;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.6);
+  overflow:hidden;
+  box-shadow:0 4px 12px rgba(11,31,58,.16);
+}
+.sp-av svg{width:100%;height:100%;display:block}
+.sp-av img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-name{font-size:15px;font-weight:500;color:var(--text)}
+.sp-role{font-size:12px;color:var(--text3);margin-top:2px}
+.follow-btn{
+  margin-left:auto;
+  background:linear-gradient(140deg, #0a9e8a 0%, #0E8A7C 100%);
+  color:#fff;
+  border:none;border-radius:10px;padding:8px 16px;
+  font-size:12px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:all .2s;
+  flex-shrink:0;
+  box-shadow:0 2px 10px rgba(14,138,124,.3);
+}
+.follow-btn:hover{background:var(--teal-light)}
+.follow-btn:active{transform:scale(.95)}
+.info-card{
+  background:var(--surface);border-radius:18px;padding:16px;
+  border:1px solid var(--border);
+}
+.info-card-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px}
+.info-card-text{font-size:13px;color:var(--text2);line-height:1.7}
+.save-session-btn{
+  background:linear-gradient(140deg, #0a9e8a 0%, #0E8A7C 50%, #0a7a70 100%);color:#fff;border:none;
+  border-radius:16px;padding:16px;width:100%;
+  font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 6px 24px rgba(14,138,124,.4), inset 0 1px 0 rgba(255,255,255,.15);
+}
+}
+.save-session-btn:hover{background:var(--teal-light);box-shadow:0 8px 30px rgba(14,138,124,.45)}
+.save-session-btn:active{transform:scale(.98)}
+.save-session-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.save-session-btn.saved{background:#2d5a4e}
+.cap-row{
+  display:flex;align-items:center;gap:8px;margin-top:12px;
+}
+.cap-bar-wrap{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;border:1px solid var(--border)}
+.cap-bar{height:100%;background:var(--teal);border-radius:3px;transition:width .6s ease}
+.cap-text{font-size:11px;color:var(--text3);white-space:nowrap}
+
+/* ===== SCREEN 4: MAP ===== */
+.s-map .header{
+  background:linear-gradient(165deg, #0a1e36 0%, #0d2642 45%, #0c2832 80%, #0a2535 100%);
+  padding:0 24px 20px;
+  position:relative;overflow:hidden;
+}
+.s-map .header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 80% 5%, rgba(14,207,186,.11) 0%, transparent 55%);
+  pointer-events:none;
+}
+.s-map .h-title{font-size:20px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.floor-pills{display:flex;gap:7px;margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.floor-pills::-webkit-scrollbar{display:none}
+.fp{
+  flex-shrink:0;padding:7px 18px;border-radius:100px;font-size:12px;font-weight:500;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;
+}
+.fp.active{background:rgba(14,207,186,.18);border-color:rgba(14,207,186,.35);color:var(--teal-glow)}
+.map-container{margin:14px 16px;border-radius:20px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.map-svg-wrap{position:relative}
+.map-legend{
+  display:flex;gap:12px;padding:10px 14px;
+  border-top:1px solid var(--border);flex-wrap:wrap;
+}
+.leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2)}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.map-rooms{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.room-row{
+  background:var(--surface);border-radius:14px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.room-row:hover{border-color:rgba(14,138,124,.3);transform:translateX(2px)}
+.room-color{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.room-name{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.room-status{font-size:11px;padding:3px 9px;border-radius:100px}
+.rs-active{background:var(--green-bg);color:var(--green-text)}
+.rs-soon{background:var(--gold-bg);color:#633806}
+.rs-open{background:#F1F5F9;color:#475569}
+.room-arr{margin-left:4px;font-size:14px;color:var(--text3)}
+
+/* ===== SCREEN 5: SPEAKERS ===== */
+.s-speak .header{
+  background:linear-gradient(165deg, #0a1e36 0%, #0d2642 45%, #0a2a2c 80%, #0a2535 100%);
+  padding:0 24px 20px;
+  position:relative;overflow:hidden;
+}
+.s-speak .header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 90% 5%, rgba(14,207,186,.12) 0%, transparent 55%);
+  pointer-events:none;
+}
+.s-speak .h-title{font-size:20px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.search-box{
+  margin-top:14px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;
+  padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.search-box svg{width:16px;height:16px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:2;flex-shrink:0}
+.search-box span{font-size:14px;color:rgba(255,255,255,.35)}
+.filter-chips{display:flex;gap:7px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.filter-chips::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;padding:6px 16px;border-radius:100px;font-size:12px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.55);cursor:pointer;transition:all .2s;
+}
+.chip.active{background:rgba(14,207,186,.18);border-color:rgba(14,207,186,.35);color:var(--teal-glow)}
+.speakers-grid{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.spk-row{
+  background:var(--surface);border-radius:18px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.spk-row:hover{border-color:rgba(14,138,124,.3);transform:translateX(3px)}
+.spk-av-lg{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:19px;font-weight:400;color:#fff;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.6);
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(11,31,58,.18);
+}
+.spk-av-lg svg{width:100%;height:100%;display:block}
+.spk-av-lg img{width:100%;height:100%;object-fit:cover;display:block}
+.spk-detail{flex:1;min-width:0}
+.spk-nm{font-size:15px;font-weight:500;color:var(--text);letter-spacing:-.01em}
+.spk-rl{font-size:12px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spk-sess{font-size:11px;color:var(--teal);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spk-arr{font-size:16px;color:var(--text3)}
+
+/* === TRANSITIONS === */
+.screen{will-change:transform,opacity}
+
+/* === PUSH NOTIFICATION === */
+.push-notif{
+  position:absolute;top:64px;left:12px;right:12px;
+  background:rgba(17,40,68,.95);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:18px;padding:14px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+  z-index:500;
+  transform:translateY(-120%);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+.push-notif.show{transform:translateY(0)}
+.push-icon{width:36px;height:36px;background:var(--teal-dim);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.push-icon svg{width:18px;height:18px;stroke:var(--teal-glow);fill:none;stroke-width:2}
+.push-app{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;margin-bottom:3px}
+.push-title{font-size:13px;font-weight:500;color:#fff;margin-bottom:2px}
+.push-body{font-size:12px;color:rgba(255,255,255,.55);line-height:1.4}
+.push-time{font-size:11px;color:rgba(255,255,255,.3);margin-left:auto;flex-shrink:0}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:0}
+
+/* Layered photo avatars (Version A) */
+.spk-av-lg,.sp-av,.spk-av,.fs-av,.user-av{position:relative}
+.av-fallback{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.av-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#dfe6ef}
+</style>
+</head>
+<body>
+
+<!-- ===== REUSABLE PORTRAIT AVATARS (stylized, not real people) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Chief Thomas — warm tan skin, dark hair, teal shirt -->
+    <symbol id="face-ct" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#0c8a75"/>
+      <circle cx="50" cy="40" r="22" fill="#c98b5e"/>
+      <path d="M28 38 Q26 18 50 16 Q74 18 72 38 Q72 30 50 30 Q28 30 28 38Z" fill="#231a16"/>
+      <path d="M22 100 Q22 70 50 68 Q78 70 78 100Z" fill="#0a6e60"/>
+      <path d="M40 70 L50 80 L60 70 L60 100 L40 100Z" fill="#e8d9c8"/>
+    </symbol>
+    <!-- Linda — light skin, blonde bob, navy blazer -->
+    <symbol id="face-lm" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#2563ae"/>
+      <path d="M24 44 Q22 14 50 14 Q78 14 76 44 Q80 60 70 64 L30 64 Q20 60 24 44Z" fill="#e8c27a"/>
+      <circle cx="50" cy="42" r="21" fill="#e8b48a"/>
+      <path d="M22 100 Q22 72 50 70 Q78 72 78 100Z" fill="#16335a"/>
+      <path d="M42 70 L50 82 L58 70 L62 100 L38 100Z" fill="#f2f4f8"/>
+    </symbol>
+    <!-- Jana — medium skin, dark updo, blue top -->
+    <symbol id="face-jl" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#5b8fea"/>
+      <circle cx="50" cy="40" r="22" fill="#cf9a6e"/>
+      <path d="M28 36 Q26 14 50 14 Q74 14 72 36 Q72 26 50 26 Q28 26 28 36Z" fill="#2a1d18"/>
+      <circle cx="50" cy="20" r="9" fill="#2a1d18"/>
+      <path d="M22 100 Q22 70 50 68 Q78 70 78 100Z" fill="#3a6fc7"/>
+    </symbol>
+    <!-- Aisha — deep skin, natural curls, purple top -->
+    <symbol id="face-am" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#a855f7"/>
+      <path d="M18 40 Q18 10 50 10 Q82 10 82 40 Q82 52 74 56 L26 56 Q18 52 18 40Z" fill="#1c1110"/>
+      <circle cx="50" cy="42" r="21" fill="#7a4a32"/>
+      <path d="M22 100 Q22 72 50 70 Q78 72 78 100Z" fill="#8a3ad6"/>
+      <path d="M42 70 L50 82 L58 70 L62 100 L38 100Z" fill="#efe2f8"/>
+    </symbol>
+    <!-- Kevin — light skin, short brown hair, orange shirt -->
+    <symbol id="face-kr" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#f97316"/>
+      <circle cx="50" cy="42" r="22" fill="#e0b088"/>
+      <path d="M27 40 Q25 18 50 18 Q75 18 73 40 Q73 30 50 30 Q27 30 27 40Z" fill="#5a3d22"/>
+      <path d="M22 100 Q22 72 50 70 Q78 72 78 100Z" fill="#d4600e"/>
+      <path d="M42 70 L50 80 L58 70 L60 100 L40 100Z" fill="#f5ede4"/>
+    </symbol>
+    <!-- Sandra — medium skin, dark long hair, green top -->
+    <symbol id="face-sp" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#10b981"/>
+      <path d="M26 46 Q22 14 50 14 Q78 14 74 46 Q78 64 68 68 L32 68 Q22 64 26 46Z" fill="#3a2820"/>
+      <circle cx="50" cy="42" r="20" fill="#c98b5e"/>
+      <path d="M22 100 Q22 72 50 70 Q78 72 78 100Z" fill="#0a9e6e"/>
+    </symbol>
+    <!-- Sarah (user) — light skin, auburn hair, teal top -->
+    <symbol id="face-sarah" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#0c8a75"/>
+      <path d="M24 46 Q20 14 50 14 Q80 14 76 46 Q80 62 70 66 L30 66 Q20 62 24 46Z" fill="#8a3d22"/>
+      <circle cx="50" cy="42" r="20" fill="#e6b48c"/>
+      <path d="M22 100 Q22 72 50 70 Q78 72 78 100Z" fill="#0a6e60"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<div class="shell">
+  <div class="phone-frame">
+    <div class="side-btn vol-up"></div>
+    <div class="side-btn vol-dn"></div>
+    <div class="side-btn power"></div>
+    <div class="dynamic-island">
+      <div class="di-camera"></div>
+      <div class="di-sensor"></div>
+    </div>
+
+    <!-- PUSH NOTIFICATION -->
+    <div class="push-notif" id="pushNotif">
+      <div class="push-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="push-app">UBCM APP</div>
+        <div class="push-title">Session starting in 10 min</div>
+        <div class="push-body">Housing Supply & Affordability Panel — Room 204</div>
+      </div>
+      <div class="push-time">now</div>
+    </div>
+
+    <div class="screen-wrap">
+
+      <!-- ======= SCREEN 1: HOME ======= -->
+      <div class="screen s-home" id="screen-home">
+        <div class="status-bar dark">
+          <span class="sb-time dark">9:41</span>
+          <div class="sb-icons">
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="1" y="6" width="3" height="12" rx="1"/><rect x="6" y="4" width="3" height="14" rx="1"/><rect x="11" y="2" width="3" height="16" rx="1"/><rect x="16" y="1" width="3" height="17" rx="1" opacity=".35"/></svg>
+            <svg class="sb-icon dark" style="width:22px;height:12px" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="10" rx="3"/><path d="M21 4v4a2 2 0 0 0 0-4z" fill="currentColor" stroke="none"/><rect x="2.5" y="2.5" width="14" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+
+        <div class="header">
+          <div class="h-top">
+            <span class="logo">UBCM</span>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="notif-btn" onclick="showPush()">
+                <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <div class="notif-pip"></div>
+              </div>
+              <div class="user-av"><svg class="av-fallback"><use href="#face-sarah"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+            </div>
+          </div>
+          <div class="greeting-sub">Welcome back,</div>
+          <div class="greeting-name">Sarah Mitchell</div>
+          <div class="live-badge">
+            <div class="live-dot"></div>
+            <span class="live-text">Convention · Day 2 of 4</span>
+          </div>
+        </div>
+
+        <div class="screen-body">
+          <div class="stats-row">
+            <div class="stat-cell"><div class="stat-num">12</div><div class="stat-lbl">Saved</div></div>
+            <div class="stat-cell"><div class="stat-num">3</div><div class="stat-lbl">Today</div></div>
+            <div class="stat-cell"><div class="stat-num">89</div><div class="stat-lbl">Speakers</div></div>
+          </div>
+
+          <div class="sec-head"><span class="sec-h-title">Up next</span></div>
+          <div class="now-card" onclick="goTo('detail')">
+            <div class="nc-ring nc-ring1"></div>
+            <div class="nc-ring nc-ring2"></div>
+            <div class="nc-eyebrow">Now live · Hall A</div>
+            <div class="nc-title">Opening Ceremony & Territorial Acknowledgement</div>
+            <div class="nc-meta">
+              <div class="nc-meta-item">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>9:00 AM
+              </div>
+              <div class="nc-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hall A
+              </div>
+              <div class="nc-chip">Plenary</div>
+            </div>
+          </div>
+
+          <div class="sec-head" style="margin-top:8px">
+            <span class="sec-h-title">Featured speakers</span>
+            <span class="sec-h-link" onclick="switchTab('speakers')">See all</span>
+          </div>
+          <div class="featured-spk">
+            <div class="fs-item" onclick="switchTab('speakers')">
+              <div class="fs-av"><svg class="av-fallback"><use href="#face-ct"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy" onerror="this.style.display='none'"><div class="fs-live"></div></div>
+              <div class="fs-name">Chief Thomas</div>
+            </div>
+            <div class="fs-item" onclick="switchTab('speakers')">
+              <div class="fs-av"><svg class="av-fallback"><use href="#face-am"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/90.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="fs-name">Aisha M.</div>
+            </div>
+            <div class="fs-item" onclick="switchTab('speakers')">
+              <div class="fs-av"><svg class="av-fallback"><use href="#face-kr"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/52.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="fs-name">Kevin Reid</div>
+            </div>
+            <div class="fs-item" onclick="switchTab('speakers')">
+              <div class="fs-av"><svg class="av-fallback"><use href="#face-lm"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="fs-name">Linda M.</div>
+            </div>
+            <div class="fs-item" onclick="switchTab('speakers')">
+              <div class="fs-av"><svg class="av-fallback"><use href="#face-sp"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/28.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="fs-name">Sandra P.</div>
+            </div>
+          </div>
+
+          <div class="sec-head" style="margin-top:8px">
+            <span class="sec-h-title">Your schedule</span>
+            <span class="sec-h-link" onclick="switchTab('sched')">See all</span>
+          </div>
+          <div class="session-list">
+            <div class="s-card" onclick="goTo('detail')">
+              <div class="s-marker" style="background:var(--teal-glow)"></div>
+              <div class="s-info">
+                <div class="s-time">10:30 AM</div>
+                <div class="s-title">Housing Supply & Affordability Panel</div>
+                <div class="s-room">Room 204 · West Building</div>
+              </div>
+              <div class="s-badge badge-pl">Plenary</div>
+            </div>
+            <div class="s-card" onclick="goTo('detail')">
+              <div class="s-marker" style="background:var(--gold)"></div>
+              <div class="s-info">
+                <div class="s-time">1:00 PM</div>
+                <div class="s-title">First Nations Consultation Workshop</div>
+                <div class="s-room">Room 301 · East Wing</div>
+              </div>
+              <div class="s-badge badge-ws">Workshop</div>
+            </div>
+            <div class="s-card">
+              <div class="s-marker" style="background:#CBD5E1"></div>
+              <div class="s-info">
+                <div class="s-time">3:30 PM</div>
+                <div class="s-title">Exhibitor Hall & Evening Reception</div>
+                <div class="s-room">Expo Floor · Ground Level</div>
+              </div>
+              <div class="s-badge badge-nw">Network</div>
+            </div>
+          </div>
+          <div style="height:20px"></div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active" onclick="switchTab('home')">
+            <svg class="nav-icon" style="font-size:0;width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label" style="color:var(--teal)">Home</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('sched')">
+            <svg class="nav-icon" style="font-size:0;width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-label">Schedule</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('map')">
+            <svg class="nav-icon" style="font-size:0;width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span class="nav-label">Map</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('speakers')">
+            <svg class="nav-icon" style="font-size:0;width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Speakers</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('home')">
+            <svg class="nav-icon" style="font-size:0;width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profile</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= SCREEN 2: SCHEDULE ======= -->
+      <div class="screen s-sched hidden" id="screen-sched">
+        <div class="status-bar dark">
+          <span class="sb-time dark">9:41</span>
+          <div class="sb-icons">
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg class="sb-icon dark" style="width:22px;height:12px" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="10" rx="3"/><path d="M21 4v4a2 2 0 0 0 0-4z" fill="currentColor" stroke="none"/><rect x="2.5" y="2.5" width="14" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="header">
+          <div class="h-title">Schedule</div>
+          <div class="h-sub">Vancouver Convention Centre</div>
+          <div class="day-tabs">
+            <div class="day-tab"><div class="dt-day">Mon</div><div class="dt-num">22</div></div>
+            <div class="day-tab active"><div class="dt-day">Tue</div><div class="dt-num">23</div></div>
+            <div class="day-tab"><div class="dt-day">Wed</div><div class="dt-num">24</div></div>
+            <div class="day-tab"><div class="dt-day">Thu</div><div class="dt-num">25</div></div>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="sched-body">
+            <div class="time-block">
+              <div class="tb-time">9:00 AM</div>
+              <div class="sched-card featured" onclick="goTo('detail')">
+                <div class="sc-top">
+                  <div class="sc-tag badge-pl">Plenary</div>
+                  <div class="sc-saved"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                </div>
+                <div class="sc-title-text">Opening Ceremony & Territorial Acknowledgement</div>
+                <div class="sc-meta-row">
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>9:00 – 10:00 AM</div>
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Hall A</div>
+                </div>
+              </div>
+            </div>
+            <div class="time-block">
+              <div class="tb-time">10:30 AM</div>
+              <div class="sched-card" onclick="goTo('detail')">
+                <div class="sc-top">
+                  <div class="sc-tag badge-pl">Plenary</div>
+                  <div class="sc-saved"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" fill="var(--teal)" stroke="var(--teal)"/></svg></div>
+                </div>
+                <div class="sc-title-text">Housing Supply & Affordability: A Regional Approach</div>
+                <div class="sc-meta-row">
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10:30 – 12:00</div>
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Room 204</div>
+                </div>
+                <div class="sc-speakers">
+                  <div class="speaker-avatars">
+                    <div class="spk-av" style="z-index:3"><svg class="av-fallback"><use href="#face-jl"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+                    <div class="spk-av" style="z-index:2"><svg class="av-fallback"><use href="#face-am"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/90.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+                    <div class="spk-av" style="z-index:1"><svg class="av-fallback"><use href="#face-kr"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/52.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+                  </div>
+                  <div class="sc-spk-text"><strong>Jana Lowe</strong> +2 speakers</div>
+                </div>
+              </div>
+            </div>
+            <div class="time-block">
+              <div class="tb-time">1:00 PM</div>
+              <div class="sched-card" onclick="goTo('detail')">
+                <div class="sc-top">
+                  <div class="sc-tag badge-ws">Workshop</div>
+                  <div class="sc-saved"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                </div>
+                <div class="sc-title-text">First Nations–Municipal Relations Roundtable</div>
+                <div class="sc-meta-row">
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1:00 – 2:30 PM</div>
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Room 301</div>
+                </div>
+              </div>
+            </div>
+            <div class="time-block">
+              <div class="tb-time">3:30 PM</div>
+              <div class="sched-card">
+                <div class="sc-top">
+                  <div class="sc-tag badge-nw">Networking</div>
+                  <div class="sc-saved"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+                </div>
+                <div class="sc-title-text">Exhibitor Hall Open & Evening Reception</div>
+                <div class="sc-meta-row">
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3:30 – 6:00 PM</div>
+                  <div class="sc-meta"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Expo Floor</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item" onclick="switchTab('home')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label">Home</span>
+          </div>
+          <div class="nav-item active" onclick="switchTab('sched')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-label" style="color:var(--teal)">Schedule</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('map')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span class="nav-label">Map</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('speakers')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Speakers</span>
+          </div>
+          <div class="nav-item">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profile</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= SCREEN 3: DETAIL ======= -->
+      <div class="screen s-detail hidden" id="screen-detail">
+        <div class="status-bar dark">
+          <span class="sb-time dark">9:41</span>
+          <div class="sb-icons">
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg class="sb-icon dark" style="width:22px;height:12px" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="10" rx="3"/><path d="M21 4v4a2 2 0 0 0 0-4z" fill="currentColor" stroke="none"/><rect x="2.5" y="2.5" width="14" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="d-header">
+          <div class="back-btn" onclick="goBack()">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Schedule
+          </div>
+          <div class="d-eyebrow">
+            <div class="live-dot" style="width:5px;height:5px"></div>
+            Workshop · Room 301
+          </div>
+          <div class="d-title">First Nations–Municipal Relations Roundtable</div>
+          <div class="d-metas">
+            <div class="d-meta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Tuesday, Sept 23 · 1:00 PM – 2:30 PM</div>
+            <div class="d-meta"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Room 301, East Building, Level 3</div>
+            <div class="d-meta"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Capacity: 120 · 87 registered</div>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="detail-body">
+            <div style="margin-bottom:-4px">
+              <div class="info-card-title" style="padding:0 2px;margin-bottom:8px;font-size:12px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase">Speakers</div>
+            </div>
+            <div class="sp-card">
+              <div class="sp-av"><svg class="av-fallback"><use href="#face-ct"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div>
+                <div class="sp-name">Chief Thomas Alexis</div>
+                <div class="sp-role">Williams Lake First Nation</div>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+            <div class="sp-card">
+              <div class="sp-av"><svg class="av-fallback"><use href="#face-lm"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div>
+                <div class="sp-name">Linda Morrison</div>
+                <div class="sp-role">Mayor, District of Lillooet</div>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">About this session</div>
+              <div class="info-card-text">An interactive roundtable exploring frameworks for meaningful consultation between First Nations and municipal governments. Participants discuss duty-to-consult protocols, joint service delivery models, and emerging best practices from across British Columbia.</div>
+              <div class="cap-row">
+                <div class="cap-bar-wrap"><div class="cap-bar" style="width:72%"></div></div>
+                <div class="cap-text">87/120 seats</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-title">Getting there</div>
+              <div class="info-card-text" style="margin-bottom:10px">East Building, Level 3. Take the East elevators from the main lobby, then follow signs to Room 301.</div>
+              <div onclick="switchTab('map')" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--teal);font-weight:500;cursor:pointer;">
+                <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                Open venue map
+              </div>
+            </div>
+            <button class="save-session-btn" id="saveBtn" onclick="toggleSave()">
+              <svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Save to my schedule
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= SCREEN 4: MAP ======= -->
+      <div class="screen s-map hidden" id="screen-map">
+        <div class="status-bar dark">
+          <span class="sb-time dark">9:41</span>
+          <div class="sb-icons">
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg class="sb-icon dark" style="width:22px;height:12px" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="10" rx="3"/><path d="M21 4v4a2 2 0 0 0 0-4z" fill="currentColor" stroke="none"/><rect x="2.5" y="2.5" width="14" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="header">
+          <div class="h-title">Venue Map</div>
+          <div class="floor-pills">
+            <div class="fp">Ground</div>
+            <div class="fp active">Level 1</div>
+            <div class="fp">Level 2</div>
+            <div class="fp">Level 3</div>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="map-container">
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 358 248" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block">
+                <defs>
+                  <linearGradient id="mapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#D8E2F0"/>
+                    <stop offset="100%" stop-color="#E4ECF7"/>
+                  </linearGradient>
+                  <linearGradient id="hallA" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0d2a44"/>
+                    <stop offset="100%" stop-color="#0B1F3A"/>
+                  </linearGradient>
+                  <linearGradient id="tealRoom" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0d9e8c"/>
+                    <stop offset="100%" stop-color="#0E8A7C"/>
+                  </linearGradient>
+                  <linearGradient id="expoHall" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1a5c32"/>
+                    <stop offset="100%" stop-color="#2d6e3d"/>
+                  </linearGradient>
+                  <linearGradient id="goldSvc" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#d4b659"/>
+                    <stop offset="100%" stop-color="#C9A84C"/>
+                  </linearGradient>
+                </defs>
+                <rect width="358" height="248" fill="url(#mapBg)"/>
+
+                <!-- ===== corridors ===== -->
+                <!-- vertical corridor between left block and right rooms -->
+                <rect x="150" y="8" width="14" height="104" fill="#C4D0E2"/>
+                <!-- horizontal corridor separating top zone from expo -->
+                <rect x="8" y="120" width="342" height="14" fill="#C4D0E2"/>
+
+                <!-- ===== TOP-LEFT: Hall A (y 8–112) ===== -->
+                <rect x="8" y="8" width="142" height="104" rx="9" fill="url(#hallA)" opacity=".94"/>
+                <text x="79" y="50" text-anchor="middle" font-size="14" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Hall A</text>
+                <text x="79" y="68" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.55)" font-family="DM Sans,sans-serif">Main Plenary · 1200 seats</text>
+                <!-- YOU ARE HERE pin -->
+                <circle cx="79" cy="88" r="13" fill="#0ECFBA" opacity=".18"/>
+                <circle cx="79" cy="88" r="6.5" fill="#0ECFBA"/>
+                <circle cx="79" cy="88" r="3" fill="white" opacity=".75"/>
+
+                <!-- ===== TOP-RIGHT: Rooms 101 / 102 (y 8–66) ===== -->
+                <rect x="164" y="8" width="90" height="58" rx="8" fill="url(#tealRoom)" opacity=".9"/>
+                <text x="209" y="33" text-anchor="middle" font-size="11" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Room 101</text>
+                <text x="209" y="48" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,.7)" font-family="DM Sans,sans-serif">Workshop</text>
+
+                <rect x="260" y="8" width="90" height="58" rx="8" fill="url(#tealRoom)" opacity=".9"/>
+                <text x="305" y="33" text-anchor="middle" font-size="11" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Room 102</text>
+                <text x="305" y="48" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,.7)" font-family="DM Sans,sans-serif">Workshop</text>
+
+                <!-- ===== MID-RIGHT: Registration (y 74–112) ===== -->
+                <rect x="164" y="74" width="186" height="38" rx="8" fill="url(#goldSvc)" opacity=".92"/>
+                <text x="257" y="92" text-anchor="middle" font-size="10" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Registration &amp; Info Desk</text>
+                <text x="257" y="105" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.75)" font-family="DM Sans,sans-serif">Open · Main Lobby</text>
+
+                <!-- ===== BOTTOM: Exhibitor Hall (y 142–214) ===== -->
+                <rect x="8" y="142" width="270" height="72" rx="9" fill="url(#expoHall)" opacity=".85"/>
+                <text x="143" y="174" text-anchor="middle" font-size="14" fill="white" font-family="DM Sans,sans-serif" font-weight="600">Exhibitor Hall</text>
+                <text x="143" y="191" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.7)" font-family="DM Sans,sans-serif">150+ booths · Ground Level</text>
+
+                <!-- ===== BOTTOM-RIGHT: Café + WC stacked (y 142–214) ===== -->
+                <rect x="288" y="142" width="62" height="34" rx="7" fill="#6f8aa6" opacity=".7"/>
+                <text x="319" y="163" text-anchor="middle" font-size="9.5" fill="white" font-family="DM Sans,sans-serif" font-weight="500">Café</text>
+
+                <rect x="288" y="180" width="62" height="34" rx="7" fill="#8b9cb3" opacity=".6"/>
+                <text x="319" y="201" text-anchor="middle" font-size="9.5" fill="white" font-family="DM Sans,sans-serif" font-weight="500">WC</text>
+
+                <!-- North label -->
+                <text x="346" y="238" text-anchor="end" font-size="9" fill="#7a8fa8" font-family="DM Sans,sans-serif">↑ North</text>
+              </svg>
+            </div>
+            <div class="map-legend">
+              <div class="leg"><div class="leg-dot" style="background:#0B1F3A"></div>Plenary</div>
+              <div class="leg"><div class="leg-dot" style="background:#0E8A7C"></div>Sessions</div>
+              <div class="leg"><div class="leg-dot" style="background:#C9A84C"></div>Services</div>
+              <div class="leg"><div class="leg-dot" style="background:#2d6e3d"></div>Expo Hall</div>
+            </div>
+          </div>
+          <div style="padding:4px 20px 8px;font-size:13px;font-weight:600;color:var(--text)">Nearby rooms</div>
+          <div class="map-rooms">
+            <div class="room-row">
+              <div class="room-color" style="background:#0B1F3A"></div>
+              <span class="room-name">Hall A — Main Plenary</span>
+              <span class="room-status rs-active">Now active</span>
+              <span class="room-arr">›</span>
+            </div>
+            <div class="room-row">
+              <div class="room-color" style="background:#0E8A7C"></div>
+              <span class="room-name">Room 101 — Workshop</span>
+              <span class="room-status rs-soon">10:30 AM</span>
+              <span class="room-arr">›</span>
+            </div>
+            <div class="room-row">
+              <div class="room-color" style="background:#0E8A7C"></div>
+              <span class="room-name">Room 102 — Workshop</span>
+              <span class="room-status rs-open">Available</span>
+              <span class="room-arr">›</span>
+            </div>
+            <div class="room-row">
+              <div class="room-color" style="background:#C9A84C"></div>
+              <span class="room-name">Registration Desk</span>
+              <span class="room-status rs-active">Open</span>
+              <span class="room-arr">›</span>
+            </div>
+          </div>
+          <div style="height:16px"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item" onclick="switchTab('home')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label">Home</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('sched')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-label">Schedule</span>
+          </div>
+          <div class="nav-item active" onclick="switchTab('map')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span class="nav-label" style="color:var(--teal)">Map</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('speakers')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">Speakers</span>
+          </div>
+          <div class="nav-item">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profile</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======= SCREEN 5: SPEAKERS ======= -->
+      <div class="screen s-speak hidden" id="screen-speakers">
+        <div class="status-bar dark">
+          <span class="sb-time dark">9:41</span>
+          <div class="sb-icons">
+            <svg class="sb-icon dark" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg class="sb-icon dark" style="width:22px;height:12px" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="18" height="10" rx="3"/><path d="M21 4v4a2 2 0 0 0 0-4z" fill="currentColor" stroke="none"/><rect x="2.5" y="2.5" width="14" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="header">
+          <div class="h-title">Speakers</div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Search speakers…</span>
+          </div>
+          <div class="filter-chips">
+            <div class="chip active">All</div>
+            <div class="chip">Keynote</div>
+            <div class="chip">First Nations</div>
+            <div class="chip">Municipal</div>
+            <div class="chip">Government</div>
+          </div>
+        </div>
+        <div class="screen-body">
+          <div class="speakers-grid">
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-ct"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Chief Thomas Alexis</div>
+                <div class="spk-rl">Williams Lake First Nation</div>
+                <div class="spk-sess">First Nations–Municipal Roundtable</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-lm"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Linda Morrison</div>
+                <div class="spk-rl">Mayor, District of Lillooet</div>
+                <div class="spk-sess">First Nations–Municipal Roundtable</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-jl"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Jana Lowe</div>
+                <div class="spk-rl">Deputy Minister, Municipal Affairs</div>
+                <div class="spk-sess">Housing Supply & Affordability</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-am"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/90.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Aisha Mensah</div>
+                <div class="spk-rl">Director, BC Housing</div>
+                <div class="spk-sess">Housing Supply & Affordability</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-kr"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/men/52.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Kevin Reid</div>
+                <div class="spk-rl">Mayor, City of Prince George</div>
+                <div class="spk-sess">Climate Action & Infrastructure</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+            <div class="spk-row">
+              <div class="spk-av-lg"><svg class="av-fallback"><use href="#face-sp"/></svg><img class="av-photo" src="https://randomuser.me/api/portraits/women/28.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
+              <div class="spk-detail">
+                <div class="spk-nm">Sandra Park</div>
+                <div class="spk-rl">UBCM Executive Director</div>
+                <div class="spk-sess">Opening Ceremony</div>
+              </div>
+              <span class="spk-arr">›</span>
+            </div>
+          </div>
+          <div style="height:16px"></div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item" onclick="switchTab('home')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="nav-label">Home</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('sched')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-label">Schedule</span>
+          </div>
+          <div class="nav-item" onclick="switchTab('map')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span class="nav-label">Map</span>
+          </div>
+          <div class="nav-item active" onclick="switchTab('speakers')">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label" style="color:var(--teal)">Speakers</span>
+          </div>
+          <div class="nav-item">
+            <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="nav-label">Profile</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /screen-wrap -->
+  </div><!-- /phone-frame -->
+</div><!-- /shell -->
+
+<script>
+let currentScreen = 'home';
+let prevScreen = 'home';
+let saved = false;
+
+const screens = ['home','sched','map','speakers'];
+
+function switchTab(name){
+  if(name === currentScreen) return;
+  const cur = document.getElementById('screen-' + currentScreen);
+  const next = document.getElementById('screen-' + name);
+  if(!cur || !next) return;
+  cur.classList.add('hidden-left');
+  cur.classList.remove('hidden');
+  next.classList.remove('hidden','hidden-left');
+  prevScreen = currentScreen;
+  currentScreen = name;
+  setTimeout(()=>{ cur.classList.add('hidden'); cur.classList.remove('hidden-left'); }, 420);
+}
+
+function goTo(name){
+  const cur = document.getElementById('screen-' + currentScreen);
+  const next = document.getElementById('screen-' + name);
+  if(!cur || !next) return;
+  cur.classList.add('hidden-left');
+  next.classList.remove('hidden','hidden-left');
+  prevScreen = currentScreen;
+  currentScreen = name;
+  setTimeout(()=>{ cur.classList.add('hidden'); cur.classList.remove('hidden-left'); }, 420);
+}
+
+function goBack(){
+  const cur = document.getElementById('screen-' + currentScreen);
+  const prev = document.getElementById('screen-' + prevScreen);
+  if(!cur || !prev) return;
+  cur.classList.add('hidden');
+  prev.classList.remove('hidden','hidden-left');
+  currentScreen = prevScreen;
+  prevScreen = 'home';
+}
+
+function toggleSave(){
+  saved = !saved;
+  const btn = document.getElementById('saveBtn');
+  if(saved){
+    btn.classList.add('saved');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:currentColor;stroke-width:2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Saved to schedule';
+  } else {
+    btn.classList.remove('saved');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Save to my schedule';
+  }
+}
+
+function showPush(){
+  const n = document.getElementById('pushNotif');
+  n.classList.add('show');
+  setTimeout(()=>{ n.classList.remove('show'); }, 4000);
+}
+
+// Floor pill tabs
+document.querySelectorAll('.fp').forEach(fp=>{
+  fp.addEventListener('click',function(){
+    this.closest('.floor-pills').querySelectorAll('.fp').forEach(f=>f.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+// Day tabs
+document.querySelectorAll('.day-tab').forEach(dt=>{
+  dt.addEventListener('click',function(){
+    this.closest('.day-tabs').querySelectorAll('.day-tab').forEach(d=>d.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+// Filter chips
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    this.closest('.filter-chips').querySelectorAll('.chip').forEach(ch=>ch.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+// Follow buttons
+document.querySelectorAll('.follow-btn').forEach(b=>{
+  b.addEventListener('click',function(){
+    if(this.textContent==='Follow'){this.textContent='Following';this.style.background='#2d5a4e';}
+    else{this.textContent='Follow';this.style.background='var(--teal)';}
+  });
+});
+
+// Auto-show push after 2s
+setTimeout(showPush, 2000);
+</script>
+</body>
+</html>
